@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "2:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  }
+]

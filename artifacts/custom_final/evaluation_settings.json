@@ -1,0 +1,15 @@
+{
+  "offline": false,
+  "limit": 100,
+  "samples": 100,
+  "seed": 42,
+  "horizons": {
+    "exchange_rate": 30,
+    "monash_weather": 30,
+    "ercot": 24,
+    "monash_nn5_weekly": 8,
+    "monash_tourism_monthly": 24
+  },
+  "history_preprocessing": "forward-fill; drop leading missing",
+  "baseline_context_limit": 1024
+}

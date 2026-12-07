@@ -1,0 +1,6 @@
+dataset,model,MASE,WQL
+ercot,/home/student01/anjaneya-chronos/runs/mixed/model,0.6401654690940571,0.01799215778645126
+exchange_rate,/home/student01/anjaneya-chronos/runs/mixed/model,2.2596429371589677,0.014363040245750892
+monash_nn5_weekly,/home/student01/anjaneya-chronos/runs/mixed/model,0.9403415914081382,0.0874979928215115
+monash_tourism_monthly,/home/student01/anjaneya-chronos/runs/mixed/model,3.303033283482899,0.18715484261804677
+monash_weather,/home/student01/anjaneya-chronos/runs/mixed/model,0.90254628568311,0.14995473112778301

@@ -1,0 +1,32 @@
+{
+  "offline_proxy": false,
+  "generator": "random GP kernels with affine perturbations; lengths 128-1024",
+  "synthetic": {
+    "train": {
+      "series": 9500,
+      "observations": 5451644,
+      "observed_tokens": 5451644,
+      "MB": 21.959251
+    },
+    "val": {
+      "series": 500,
+      "observations": 283163,
+      "observed_tokens": 283163,
+      "MB": 1.140171
+    }
+  },
+  "real": {
+    "train": {
+      "series": 95000,
+      "observations": 104591692,
+      "observed_tokens": 104158047,
+      "MB": 313.02376
+    },
+    "val": {
+      "series": 5000,
+      "observations": 5519486,
+      "observed_tokens": 5498572,
+      "MB": 16.54557
+    }
+  }
+}

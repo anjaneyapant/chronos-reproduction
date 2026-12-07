@@ -1,0 +1,7 @@
+[
+  {
+    "id": "0:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  }
+]

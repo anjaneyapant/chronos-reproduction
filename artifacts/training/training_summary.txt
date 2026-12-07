@@ -1,0 +1,260 @@
+
+=================================================================
+EXPERIMENT: gpu_smoke_b8
+=================================================================
+Mode: mixed
+Parameters: 17735424
+Batch size: 8
+Learning rate: 0.001
+Warmup steps: 1
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: cefb2631ea792306810fe62049dfeb4bd51d7c90b91b6e25dec8ad7d1fe288d9
+Expected steps: 50
+Completed steps: 50
+Complete: True
+Initial training loss: 8.39193058013916
+Final training loss: 5.781966066360473
+Initial validation loss: 8.383164405822754
+Final validation loss: 6.423992156982422
+Best validation loss: 6.423992156982422
+Best validation step: 50
+Non-masked tokens: 161436
+Supervised tokens: 25809
+Total token positions: 230800
+Training seconds: 4.19131313600019
+Training hours: 0.0011642536488889416
+Steps/sec: 11.929435567707422
+Tokens/sec: 38516.807206168305
+
+=================================================================
+EXPERIMENT: gpu_smoke_b16
+=================================================================
+Mode: mixed
+Parameters: 17735424
+Batch size: 16
+Learning rate: 0.001
+Warmup steps: 1
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: cefb2631ea792306810fe62049dfeb4bd51d7c90b91b6e25dec8ad7d1fe288d9
+Expected steps: 50
+Completed steps: 50
+Complete: True
+Initial training loss: 8.385982513427734
+Final training loss: 5.820879316329956
+Initial validation loss: 8.393972396850586
+Final validation loss: 6.259378671646118
+Best validation loss: 6.259378671646118
+Best validation step: 50
+Non-masked tokens: 310622
+Supervised tokens: 51654
+Total token positions: 461600
+Training seconds: 5.098150254999837
+Training hours: 0.0014161528486110657
+Steps/sec: 9.807478693073866
+Tokens/sec: 60928.37293199982
+
+=================================================================
+EXPERIMENT: gpu_smoke_b32
+=================================================================
+Mode: mixed
+Parameters: 17735424
+Batch size: 32
+Learning rate: 0.001
+Warmup steps: 1
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: cefb2631ea792306810fe62049dfeb4bd51d7c90b91b6e25dec8ad7d1fe288d9
+Expected steps: 50
+Completed steps: 50
+Complete: True
+Initial training loss: 8.380555152893066
+Final training loss: 5.650250244140625
+Initial validation loss: 8.393460750579834
+Final validation loss: 6.153755187988281
+Best validation loss: 6.153755187988281
+Best validation step: 50
+Non-masked tokens: 621895
+Supervised tokens: 103216
+Total token positions: 923200
+Training seconds: 7.431374620000042
+Training hours: 0.0020642707277777894
+Steps/sec: 6.728230314945382
+Tokens/sec: 83685.05583425915
+
+=================================================================
+EXPERIMENT: pilot_lr_1e3
+=================================================================
+Mode: mixed
+Parameters: 17735424
+Batch size: 32
+Learning rate: 0.001
+Warmup steps: 10
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: 691f6b86cab71d2f8bdb3db43d2fdaca5a426c1b9f6a537df8159a65ef410ac6
+Expected steps: 500
+Completed steps: 500
+Complete: True
+Initial training loss: 8.380904197692871
+Final training loss: 4.69460238456726
+Initial validation loss: 8.388598628059528
+Final validation loss: 4.770884244558167
+Best validation loss: 4.770884244558167
+Best validation step: 500
+Non-masked tokens: 6607272
+Supervised tokens: 1035681
+Total token positions: 9232000
+Training seconds: 56.57790572700014
+Training hours: 0.015716084924166707
+Steps/sec: 8.83737200193661
+Tokens/sec: 116781.84116395941
+
+=================================================================
+EXPERIMENT: pilot_lr_3e4
+=================================================================
+Mode: mixed
+Parameters: 17735424
+Batch size: 32
+Learning rate: 0.0003
+Warmup steps: 10
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: 691f6b86cab71d2f8bdb3db43d2fdaca5a426c1b9f6a537df8159a65ef410ac6
+Expected steps: 500
+Completed steps: 500
+Complete: True
+Initial training loss: 8.380904197692871
+Final training loss: 4.581236968040466
+Initial validation loss: 8.388598628059528
+Final validation loss: 4.665732324269902
+Best validation loss: 4.665732324269902
+Best validation step: 500
+Non-masked tokens: 6607272
+Supervised tokens: 1035681
+Total token positions: 9232000
+Training seconds: 56.81910556499997
+Training hours: 0.01578308487916666
+Steps/sec: 8.79985693241879
+Tokens/sec: 116286.0966271531
+
+=================================================================
+EXPERIMENT: mixed
+=================================================================
+Mode: mixed
+Parameters: 17735424
+Batch size: 32
+Learning rate: 0.0003
+Warmup steps: 1000
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: 691f6b86cab71d2f8bdb3db43d2fdaca5a426c1b9f6a537df8159a65ef410ac6
+Expected steps: 50000
+Completed steps: 50000
+Complete: True
+Initial training loss: 8.380904197692871
+Final training loss: 3.697732189655304
+Initial validation loss: 8.388598628059528
+Final validation loss: 3.778588889771015
+Best validation loss: 3.7784141490170655
+Best validation step: 49000
+Non-masked tokens: 661211791
+Supervised tokens: 103601241
+Total token positions: 923200000
+Training seconds: 4611.307987651
+Training hours: 1.280918885458611
+Steps/sec: 10.84291054379779
+Tokens/sec: 143389.20600634642
+
+=================================================================
+EXPERIMENT: synthetic
+=================================================================
+Mode: synthetic
+Parameters: 17735424
+Batch size: 32
+Learning rate: 0.0003
+Warmup steps: 1000
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: 691f6b86cab71d2f8bdb3db43d2fdaca5a426c1b9f6a537df8159a65ef410ac6
+Expected steps: 50000
+Completed steps: 50000
+Complete: True
+Initial training loss: 8.394805908203125
+Final training loss: 3.1225117387771606
+Initial validation loss: 8.388598628059528
+Final validation loss: 4.826817016621788
+Best validation loss: 4.743480602390721
+Best validation step: 30500
+Non-masked tokens: 526163923
+Supervised tokens: 104000000
+Total token positions: 923200000
+Training seconds: 4617.056233444999
+Training hours: 1.2825156204013886
+Steps/sec: 10.829411094846616
+Tokens/sec: 113960.90850888441
+
+=================================================================
+EXPERIMENT: real
+=================================================================
+Mode: real
+Parameters: 17735424
+Batch size: 32
+Learning rate: 0.0003
+Warmup steps: 1000
+Seed: 42
+Hardware: GRID A100X-10C
+Data SHA256: 691f6b86cab71d2f8bdb3db43d2fdaca5a426c1b9f6a537df8159a65ef410ac6
+Expected steps: 50000
+Completed steps: 50000
+Complete: True
+Initial training loss: 8.376083374023438
+Final training loss: 3.753052743911743
+Initial validation loss: 8.388598628059528
+Final validation loss: 3.7792129492354047
+Best validation loss: 3.7792129492354047
+Best validation step: 50000
+Non-masked tokens: 676601632
+Supervised tokens: 103559780
+Total token positions: 923200000
+Training seconds: 4606.182363103999
+Training hours: 1.279495100862222
+Steps/sec: 10.854976216422783
+Tokens/sec: 146889.8924670568
+
+=================================================================
+DATASET MANIFEST
+=================================================================
+{
+  "offline_proxy": false,
+  "generator": "random GP kernels with affine perturbations; lengths 128-1024",
+  "synthetic": {
+    "train": {
+      "series": 9500,
+      "observations": 5451644,
+      "observed_tokens": 5451644,
+      "MB": 21.959251
+    },
+    "val": {
+      "series": 500,
+      "observations": 283163,
+      "observed_tokens": 283163,
+      "MB": 1.140171
+    }
+  },
+  "real": {
+    "train": {
+      "series": 95000,
+      "observations": 104591692,
+      "observed_tokens": 104158047,
+      "MB": 313.02376
+    },
+    "val": {
+      "series": 5000,
+      "observations": 5519486,
+      "observed_tokens": 5498572,
+      "MB": 16.54557
+    }
+  }
+}

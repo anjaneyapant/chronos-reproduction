@@ -1,0 +1,279 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{deep}{HTML}{18343D}
+\definecolor{teal}{HTML}{007F83}
+\setbeamercolor{frametitle}{bg=deep,fg=white}
+\setbeamercolor{normal text}{fg=deep,bg=white}
+\setbeamercolor{alerted text}{fg=teal}
+\setbeamercolor{progress bar}{fg=teal,bg=deep!20}
+\graphicspath{{figures/}{./}}
+\newcommand{\takeaway}[1]{\par\medskip\textcolor{teal}{\textbf{#1}}}
+\title{Chronos-style probabilistic forecasting}
+\subtitle{Course-scale reproduction and training-data ablation}
+\author{Anjaneya Pant}
+\institute{Rutgers University | Advanced Simulations, Project 3}
+\date{December 2026}
+\begin{document}
+\begin{frame}[plain]
+\vfill
+{\Large\bfseries Chronos-style probabilistic forecasting\par}
+\medskip
+{\large Course-scale reproduction and training-data ablation\par}
+\vfill
+Anjaneya Pant\par
+Rutgers University | Advanced Simulations, Project 3\par
+December 2026
+\vfill
+\end{frame}
+\begin{frame}{Research question}
+\Large Can a small language model learn useful zero-shot time-series forecasts?
+\normalsize\medskip
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{Reproduction}\par Train a Chronos-compatible causal transformer from random initialization under a limited compute budget.
+\column{.47\textwidth}
+\textbf{Ablation}\par Compare mixed, synthetic-only and real-derived-only training with the same optimization budget.
+\end{columns}
+\vfill
+\takeaway{17.74M parameters \quad 3 training runs \quad 5 benchmark datasets}
+\end{frame}
+\begin{frame}{From numerical observations to probabilistic forecasts}
+\centering
+\begin{tikzpicture}[node distance=4mm, every node/.style={font=\small}, flowbox/.style={draw=teal,rounded corners=2pt,fill=teal!7,minimum height=10mm,text width=36mm,align=center}, arr/.style={-{Stealth},thick,teal}]
+\node[flowbox] (a) {Historical series};
+\node[flowbox,right=of a] (b) {Mean scaling\\and quantization};
+\node[flowbox,right=of b] (c) {Causal\\transformer};
+\node[flowbox,below=8mm of c] (d) {Sample future\\tokens};
+\node[flowbox,left=of d] (e) {Decode and\\rescale};
+\node[flowbox,left=of e] (f) {Forecast median\\and intervals};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);
+\end{tikzpicture}
+\medskip
+\par The model learns categorical next-token probabilities rather than directly regressing future values.
+\par\smallskip{\scriptsize Method adapted from Ansari et al. (2024), Chronos.}
+\end{frame}
+\begin{frame}{Training data: 110,000 time series}
+\begin{columns}[T]
+\column{.57\textwidth}
+\begin{tabular}{lrr}\toprule
+Source&Train&Validation\\\midrule
+TSMixup&95,000&5,000\\
+Synthetic GP&9,500&500\\\midrule
+Total&104,500&5,500\\\bottomrule
+\end{tabular}
+\medskip
+\par 115.39M finite observations; 352.67 MB compressed NPZ. Split 95/5 by series, seed 42.
+\column{.39\textwidth}
+\textbf{Three training regimes}
+\begin{itemize}
+\item Mixed: 90\% real / 10\% synthetic sampling
+\item Synthetic only
+\item Real-derived only
+\end{itemize}
+\end{columns}
+\medskip
+\takeaway{1\% scale by series count; locally generated GP data are KernelSynth-inspired, not identical.}
+\end{frame}
+\begin{frame}{Gaussian process generation and preprocessing}
+\begin{columns}[T]
+\column{.48\textwidth}
+\small
+\[x=Lz,\quad z\sim\mathcal N(0,I),\quad LL^\top=K+10^{-5}I\]
+Random sums/products of RBF, exponential, periodic and linear kernels; random level and drift.
+\medskip
+\par Synthetic lengths: 128--1,024.
+\par Real-derived: reject short ($<124$) or $>10\%$ missing series; cap at 4,096 observations.
+\column{.50\textwidth}
+\centering\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{synthetic_examples.png}
+\par{\scriptsize Actual generated series.}
+\end{columns}
+\end{frame}
+\begin{frame}{Scaling and numerical tokenization}
+\begin{columns}[T]
+\column{.52\textwidth}
+\[s=\frac{1}{|C|}\sum_{x\in C}|x|,\qquad \tilde x=x/s\]
+\begin{itemize}
+\item Context-only scale; positive fallback
+\item 4,096 vocabulary; PAD=0, EOS=1
+\item Numerical centers in $[-15,15]$
+\item Same scale for context and future; decode and rescale
+\end{itemize}
+\column{.44\textwidth}
+\textbf{Actual tokenizer example}
+\smallskip
+\par Input: $[10,20,30,20,10]$
+\par Scale: $18$
+\par Tokens: \texttt{2125,2201,2276,2201,2125}
+\par Decoded: $[10.029,20.059,29.956,$
+\par $20.059,10.029]$
+\end{columns}
+\takeaway{Quantization trades numerical resolution for a finite categorical learning problem.}
+\end{frame}
+\begin{frame}{Decoder-only transformer architecture}
+\begin{columns}[T]
+\column{.42\textwidth}
+\begin{itemize}
+\item GPT2LMHeadModel, random initialization
+\item 8 blocks, width 384
+\item 6 heads, FFN width 1,536
+\item Context 512, future 64
+\item 1,024 position embeddings
+\end{itemize}
+\column{.55\textwidth}
+\small\begin{tabular}{lr}\toprule
+Component&Parameters\\\midrule
+Token embeddings (untied)&3,145,728\\
+Position embeddings&393,216\\
+Transformer blocks&14,195,712\\
+Final layer norm&768\\\midrule
+\textbf{Total}&\textbf{17,735,424}\\\bottomrule
+\end{tabular}
+\end{columns}
+\medskip
+\takeaway{Comparable size to Chronos-T5-Mini (20M), but different architecture and pretraining budget.}
+\end{frame}
+\begin{frame}{Learning objective and optimization}
+\[\mathcal L(\theta)=-\frac{1}{|\mathcal S|}\sum_{t\in\mathcal S}\log p_\theta(z_t\mid z_{<t})\]
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Supervision}\par Future tokens and EOS only; ignore context, padding and missing labels. Causal next-token shift.
+\column{.48\textwidth}
+\textbf{Optimizer}\par AdamW, $\beta_1=0.9$, $\beta_2=0.999$, weight decay 0.01; gradient clip 1; BF16 autocast.
+\end{columns}
+\medskip
+\[\eta_t=\begin{cases}\eta t/W & t\le W\\ \eta(T-t)/(T-W)&t>W\end{cases}\qquad W=1000,\ T=50000\]
+\end{frame}
+\begin{frame}{Pilot experiments and compute budget}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Learning rate (500 steps)}
+\smallskip
+\begin{tabular}{lrr}\toprule
+Peak LR&Train&Val.\\\midrule
+$10^{-3}$&4.6946&4.7709\\
+$3\times10^{-4}$&4.5812&4.6657\\\bottomrule
+\end{tabular}
+\medskip
+\par Batch 32 selected: 83.7k nonmasked tokens/s in 50-step smoke test.
+\column{.49\textwidth}
+\textbf{Main experiments}
+\smallskip
+\small\begin{tabular}{lrr}\toprule
+Run&Tokens (M)&Min.\\\midrule
+Mixed&661.21&76.86\\
+Synthetic&526.16&76.95\\
+Real only&676.60&76.77\\\bottomrule
+\end{tabular}
+\normalsize\medskip
+\par 50k steps each, batch 32, one 10 GiB A100; 3.84 hours total.
+\end{columns}
+\takeaway{Equal windows and steps, not identical nonmasked token exposure.}
+\end{frame}
+\begin{frame}{Convergence differs by training source}
+\centering
+\includegraphics[width=.98\linewidth,height=.63\textheight,keepaspectratio]{learning_curves.png}
+\par\small Final validation: mixed 3.7786; real-only 3.7792; synthetic-only 4.8268.
+\takeaway{Synthetic-only specializes toward its source; mixed validation is 90\% real-derived in sampling probability.}
+\end{frame}
+\begin{frame}{Zero-shot evaluation protocol}
+\begin{columns}[T]
+\column{.49\textwidth}
+\small\begin{tabular}{lrr}\toprule
+Dataset&Horizon&Cases\\\midrule
+Exchange&30&8\\
+Weather&30&100\\
+ERCOT&24&8\\
+NN5 weekly&8&100\\
+Tourism monthly&24&100\\\midrule
+Total&&316\\\bottomrule
+\end{tabular}
+\column{.47\textwidth}
+\begin{itemize}
+\item Last horizon held out; no fine-tuning
+\item Seven methods, matched random subset (42)
+\item 100 trajectories per forecast
+\item Median and quantiles 0.1--0.9
+\item MASE, WQL, 80\% coverage
+\end{itemize}
+\end{columns}
+\takeaway{2,212 successful forecasts; 77 classical fit warnings; no failed cases.}
+\end{frame}
+\begin{frame}{Benchmark: point and probabilistic error}
+\small
+\textbf{MASE (lower is better)}\par\smallskip
+\centering
+\begin{tabular}{lrrrrr}\toprule
+Model&Exchange&Weather&ERCOT&NN5&Tourism\\\midrule
+Naive&1.741&1.195&0.756&1.098&1.679\\
+ARIMA&1.824&1.052&10.456&0.996&3.556\\
+ETS&\alert{1.453}&1.129&3.787&0.979&\alert{1.578}\\
+Public Mini&2.006&\alert{1.007}&\alert{0.554}&\alert{0.957}&1.967\\
+Mixed&2.224&1.063&0.626&0.965&3.490\\
+Synthetic&1.668&1.286&3.619&1.054&3.886\\
+Real only&2.077&1.016&0.580&0.965&3.402\\\bottomrule
+\end{tabular}
+\par\medskip\raggedright
+Real-only MASE within 5\% of public Mini on four datasets; Tourism is the exception (+72.9\%). WQL winners: synthetic (Exchange), real-only (Weather, NN5), public (ERCOT), naive (Tourism).
+\end{frame}
+\begin{frame}{Ablation: real-derived training wins overall}
+\begin{columns}[T]
+\column{.59\textwidth}
+\includegraphics[width=\linewidth,height=.67\textheight,keepaspectratio]{benchmark_comparisons.png}
+\column{.37\textwidth}
+\small
+\[G_j=\left(\prod_{d=1}^{5}\frac{E_{j,d}}{E_{\rm naive,d}}\right)^{1/5}\]
+\par Mixed loses to real-only on MASE in all five datasets. Synthetic-only wins Exchange WQL.
+\medskip
+\par Fixed-budget substitution, not extra synthetic exposure.
+\end{columns}
+\takeaway{No consistent accuracy benefit from this particular synthetic mixture.}
+\end{frame}
+\begin{frame}{Forecast diagnostics: success and failure}
+\centering
+\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{forecast_examples.png}
+\par\small Real-only ERCOT: MASE 0.249, coverage 100\%. Mixed Tourism: MASE 11.944, coverage 4.2\%.
+\par\smallskip\raggedright Tourism coverage across trained models: 31.8--35.8\% vs nominal 80\%. Mixed improves calibration proximity on four datasets versus real-only, but interval width also matters.
+\end{frame}
+\begin{frame}{Official Chronos: full-dataset benchmark}
+\small 4 models, 3,503 series each; 14,012 forecasts. Official v1.5.3, 100 draws, batch 2, BF16, seed 42.
+\par\medskip\centering\scriptsize
+\begin{tabular}{lccccc}\toprule
+Model&Exchange&Weather&ERCOT&NN5&Tourism\\\midrule
+Mixed&2.260/0.0144&0.903/0.1500&0.640/0.0180&0.940/0.0875&3.303/0.1872\\
+Synthetic&1.775/0.0107&1.106/0.1905&3.605/0.1343&1.039/0.0975&3.575/0.2391\\
+Real only&2.159/0.0158&0.861/0.1445&0.612/0.0161&0.946/0.0873&3.285/0.1966\\
+Public Mini&1.940/0.0121&0.843/0.1465&0.572/0.0154&0.933/0.0875&1.935/0.1047\\\bottomrule
+\end{tabular}
+\par\smallskip\small Entries: MASE / WQL (lower is better).
+\par\medskip\raggedright Real-only wins mixed MASE on four datasets; mixed narrowly wins NN5. Synthetic-only beats public Mini on Exchange. Tourism remains difficult.
+\takeaway{Full official benchmark completed; all 20 combinations recovered.}
+\end{frame}
+\begin{frame}[fragile]{Live demonstration and reproducibility}
+\textbf{Run locally from the repository:}
+\begin{verbatim}
+python review_results.py
+python project.py inspect
+\end{verbatim}
+\smallskip
+\textbf{Live inference using our recovered trained weights:}
+\begin{verbatim}
+python demo.py --model runs/mixed/model
+\end{verbatim}
+\smallskip
+Open \texttt{demo.png}; explain the median and central 80\% interval. If live inference fails, use the archived forecast figures and label them as recorded results.
+\takeaway{Model weights backed up locally; no remote GPU needed.}
+\end{frame}
+\begin{frame}{Conclusions and next experiments}
+\begin{itemize}
+\item Small causal model learns useful forecasting behavior; public Mini remains strongest overall.
+\item Real-derived-only wins our fixed-budget ablation; synthetic benefits are dataset-dependent.
+\item Improve GP fidelity, vary mixture ratios, match token exposures, repeat across seeds and examine source-specific validation.
+\item Investigate calibration, audit upstream overlap, tune classical baselines, and repeat across seeds.
+\end{itemize}
+\medskip
+{\scriptsize\textbf{References:} Ansari et al. (2024), \href{https://arxiv.org/abs/2403.07815}{Chronos: Learning the Language of Time Series}; \href{https://github.com/amazon-science/chronos-forecasting/tree/v1.5.3}{Chronos v1.5.3}; \href{https://huggingface.co/datasets/autogluon/chronos_datasets}{AutoGluon Chronos datasets}.}
+\end{frame}
+\end{document}

@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.hf_cache/
+data/
+runs/
+results/
+results_offline/
+results_official_parts/
+official_chronos/
+demo.png
+*.pt
+*.safetensors
+
+results_official/
+chronos-trained-models.tar.gz
+
+# Local demonstration files
+demo_data/
+demo.png
+demo_offline.png
+*:Zone.Identifier

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "487:target",
+    "category": "ConvergenceWarning",
+    "message": "Maximum Likelihood optimization failed to converge. Check mle_retvals"
+  },
+  {
+    "id": "678:target",
+    "category": "ConvergenceWarning",
+    "message": "Maximum Likelihood optimization failed to converge. Check mle_retvals"
+  },
+  {
+    "id": "1090:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1181:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1306:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1383:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1399:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1502:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1621:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "1863:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  }
+]

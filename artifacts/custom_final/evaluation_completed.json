@@ -1,0 +1,13 @@
+{
+  "models": [
+    "naive",
+    "arima",
+    "ets",
+    "public",
+    "mixed",
+    "synthetic",
+    "real"
+  ],
+  "skipped": [],
+  "combinations": 35
+}

@@ -1,0 +1,12 @@
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+/home/student01/anjaneya-chronos/project.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  l.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(),1.); opt.step(); sched.step(); tokens+=int(b[1].sum()); supervised+=int((b[2][:,1:]!=-100).sum()); positions_total+=b[0].numel(); accum.append(float(l))
+{'step': 1, 'train_loss': 8.39193058013916, 'val_loss': 8.383164405822754, 'tokens': 2354, 'supervised_tokens': 520, 'token_positions': 4616, 'seconds': 1.163545464000208, 'lr': 0.001}
+{'step': 10, 'train_loss': 7.396607134077284, 'val_loss': 6.730754852294922, 'tokens': 29700, 'supervised_tokens': 5179, 'token_positions': 46160, 'seconds': 1.6682330320002166, 'lr': 0.0008163265306122449}
+{'step': 20, 'train_loss': 6.05244402885437, 'val_loss': 6.571750164031982, 'tokens': 62232, 'supervised_tokens': 10334, 'token_positions': 92320, 'seconds': 2.2525844880001387, 'lr': 0.0006122448979591838}
+{'step': 30, 'train_loss': 5.9943239212036135, 'val_loss': 6.493838310241699, 'tokens': 94076, 'supervised_tokens': 15528, 'token_positions': 138480, 'seconds': 2.90003251600001, 'lr': 0.00040816326530612246}
+{'step': 40, 'train_loss': 6.08763575553894, 'val_loss': 6.424620866775513, 'tokens': 125648, 'supervised_tokens': 20669, 'token_positions': 184640, 'seconds': 3.4762484870000208, 'lr': 0.00020408163265306123}
+{'step': 50, 'train_loss': 5.781966066360473, 'val_loss': 6.423992156982422, 'tokens': 161436, 'supervised_tokens': 25809, 'token_positions': 230800, 'seconds': 4.19131313600019, 'lr': 0.0}

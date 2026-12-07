@@ -1,0 +1,228 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,caption,array,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{0.95}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{./}{figures/}}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#2\linewidth,height=2.45in,keepaspectratio]{#1}
+\captionof{figure}{#3}\end{minipage}\par\smallskip}
+\newcommand{\tabcap}[1]{\captionof{table}{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chronos-style Probabilistic Forecasting\par}
+\vspace{3pt}
+{\large Course-scale Reproduction and Training-data Ablation\par}
+\vspace{5pt}
+Anjaneya Pant --- Advanced Simulations, Project 3 --- December 2026
+\end{center}
+\textbf{Abstract.} A 17.74M-parameter causal transformer was trained from scratch using real-derived TSMixup and Gaussian-process synthetic series. Two source-only ablations used the same optimization budget. On 316 matched series across five benchmarks, real-only training yielded the best aggregate accuracy among the three trained models, while public Chronos-T5-Mini remained stronger overall. Undercoverage and poor tourism forecasts expose limitations. The official full-dataset benchmark (14,012 forecasts) corroborates the dataset-dependent effects of synthetic training.
+
+\section{Data and experimental splits}
+Chronos \cite{chronos} represents real-valued series as discrete tokens and trains language models for probabilistic forecasting. This reproduction uses a 1\% scale sample by series count relative to the published 10M TSMixup and 1M KernelSynth corpora. The real-derived source is the streamed \texttt{training\_corpus\_tsmixup\_10m} configuration \cite{data}, shuffled with seed 42 and buffer 1,000. Synthetic data are generated locally using a KernelSynth-inspired procedure, not the exact published generator.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}\toprule
+Source / split & Series & Observations & Finite values & MB\\\midrule
+Synthetic train &9,500&5,451,644&5,451,644&21.96\\
+Synthetic val &500&283,163&283,163&1.14\\
+TSMixup train &95,000&104,591,692&104,158,047&313.02\\
+TSMixup val &5,000&5,519,486&5,498,572&16.55\\\midrule
+Total &110,000&115,845,985&115,391,426&352.67\\\bottomrule
+\end{tabular}
+\tabcap{Compressed NPZ sizes (decimal MB) and observations before windowing. Each source is split 95/5 by series: 104,500 training and 5,500 validation series.}
+\end{center}
+For evaluation, the last horizon is withheld from each eligible benchmark series. The custom evaluator selects up to 100 series per dataset without replacement (seed 42). No benchmark fine-tuning is performed. Upstream corpus/benchmark overlap was not independently audited.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Benchmark&Horizon&Eligible&Selected\\\midrule
+Exchange Rate&30&8&8\\
+Monash Weather&30&3,010&100\\
+ERCOT&24&8&8\\
+NN5 Weekly&8&111&100\\
+Tourism Monthly&24&366&100\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Processing and synthetic generation}
+Real-derived series are converted to float32, nonfinite values become NaN, and series shorter than 124 observations or with more than 10\% missing values are rejected. Retained histories are capped at the latest 4,096 observations. A training window comprises up to 512 context values followed by 64 future values; short contexts are left-padded with NaN. Windows with no finite context or future observations are rejected. No future-derived imputation or cross-series concatenation is used. Each window is sampled deterministically by index; mixed training chooses real-derived data with probability 0.9 and synthetic data with probability 0.1.
+
+Synthetic series have lengths 128--1,024. A random positive-semidefinite covariance is constructed from RBF, exponential, periodic and linear kernels using random sums/products. For covariance $K$ and $z\sim\mathcal N(0,I)$, the sample is $Lz$, where $LL^\top=K+10^{-5}I$. Random level and linear drift perturbations diversify the generated trajectories. This is a simplified analogue of KernelSynth \cite{chronos}. For normalized times $u,v$ and $d=u-v$, the four implemented kernels are
+\[
+\begin{aligned}
+ k_{\rm RBF}(u,v)&=e^{-d^2/(2\ell^2)},& k_{\rm exp}(u,v)&=e^{-|d|/\ell},\\
+ k_{\rm per}(u,v)&=e^{-2\sin^2(\pi d/p)/\ell},& k_{\rm lin}(u,v)&=(u-0.5)(v-0.5)+0.1.
+\end{aligned}
+\]
+Here $\ell\sim U(0.03,0.35)$ and $p\sim U(0.08,0.7)$. Sums and pointwise products preserve positive semidefiniteness, allowing combinations of smoothness, local variation, periodicity and trend.
+\fig{synthetic_examples.png}{0.84}{Six actual synthetic examples from the saved full-corpus preparation output.}
+\section{Numerical tokenization}
+The official \texttt{MeanScaleUniformBins} tokenizer \cite{code} uses a 4,096-token vocabulary, PAD=0, EOS=1, and numerical centers spanning $[-15,15]$. This provides a finite categorical prediction problem with resolution near 0.0073 in scaled units. The implementation uses 4,093 numerical centers with boundary/saturation handling. For observed context $C$, the scale is
+\[
+s=\frac{1}{|C|}\sum_{x\in C}|x|,
+\]
+with a positive fallback for zero scale. Both context and future are divided by this context-only scale before quantization. Predictions are dequantized and multiplied by $s$. Missing and padding tokens are masked; future tokens and EOS are supervised.
+
+Example from the local tokenizer inspection: $[10,20,30,20,10]$ gives scale 18, tokens $[2125,2201,2276,2201,2125]$, and decoded values $[10.029,20.059,29.956,20.059,10.029]$. The vocabulary balances numerical precision with softmax cost; it was fixed to match the reference tokenizer rather than tuned.
+
+\section{Architecture and parameter count}
+The model is a randomly initialized decoder-only \texttt{GPT2LMHeadModel}. It predicts future tokens autoregressively using causal self-attention. The saved configuration specifies 8 blocks, width 384, 6 attention heads (64 dimensions per head), 1,536-dimensional feed-forward layers, 1,024 positional embeddings, and separate input/output token embeddings. The official Chronos configuration is embedded in the Hugging Face checkpoint, enabling direct loading by \texttt{ChronosPipeline}.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Component&Parameters\\\midrule
+Input + output token embeddings&3,145,728\\
+Position embeddings&393,216\\
+8 transformer blocks&14,195,712\\
+Final layer normalization&768\\\midrule
+Total&17,735,424\\\bottomrule
+\end{tabular}
+\end{center}
+The public comparison uses Chronos-T5-Mini (approximately 20M parameters), an encoder--decoder model with a much larger pretraining corpus. Similar parameter counts do not imply equivalent architectures or training budgets.
+\section{Objective and optimization algorithm}
+The training objective is categorical negative log likelihood over valid future tokens and EOS:
+\[
+\mathcal L(\theta)=-\frac{1}{N}\sum_{t\in\mathcal S}\log p_\theta(z_t\mid z_{<t}),\qquad N=|\mathcal S|.
+\]
+The supervised set $\mathcal S$ excludes context, padding and missing labels (ignore index $-100$). The transformer shifts labels internally to predict the next token. AdamW uses $\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-8}$, weight decay 0.01, and global gradient norm clipping at 1. CUDA training uses BF16 autocast with fused AdamW. Validation uses full-precision forward passes and token-weighted cross-entropy on 320 deterministic mixed windows (10 batches of 32).
+\section{Step size and pilot experiments}
+A 2\% linear warmup precedes linear decay to zero. For $T=50{,}000$, warmup $W=1{,}000$; the peak step size is $\eta=3\times10^{-4}$:
+\[
+\eta_t=\begin{cases}\eta t/W,&t\le W,\\\eta(T-t)/(T-W),&W<t\le T.\end{cases}
+\]
+Two matched 500-step pilots (10 warmup steps) on the full corpus compared peak learning rates.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Peak LR&Final train loss&Final validation&Seconds\\\midrule
+0.001&4.6946&4.7709&56.58\\
+0.0003&4.5812&4.6657&56.82\\\bottomrule
+\end{tabular}
+\end{center}
+The smaller LR reduced final validation loss by approximately 2.2\% under the pilot budget and was selected for all main runs. Both converged; the short pilot does not establish the globally optimal learning rate. Batch-size smoke tests (50 steps on a small corpus) found 38.5k, 60.9k and 83.7k nonmasked tokens/s at batch sizes 8, 16 and 32. Batch 32 was chosen for throughput and memory feasibility. Official inference at batch 8 and 100 samples failed with CUDA OOM; batch 2 succeeded.
+
+\section{Training budget and hardware}
+All main runs use 50,000 optimizer steps, 32 windows per step, seed 42, identical architecture, learning rate, schedule, and data fingerprint. This is 1.6M windows and 923.2M padded token positions per run (512 context + 64 future + EOS). Nonmasked and supervised exposures differ by source because of missingness and padding. The dataset SHA-256 recorded in settings is
+\begin{center}\footnotesize\texttt{691f6b86cab71d2f8bdb3db43d2fdaca5a426c1b9f6a537df8159a65ef410ac6}.\end{center}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Run&Nonmasked tokens&Supervised tokens&Minutes\\\midrule
+Mixed&661,211,791&103,601,241&76.86\\
+Synthetic only&526,163,923&104,000,000&76.95\\
+Real only&676,601,632&103,559,780&76.77\\\midrule
+Total&1,863,977,346&311,161,021&230.58\\\bottomrule
+\end{tabular}
+\end{center}
+Hardware: one NVIDIA GRID A100X-10C (10 GiB), CUDA on the course VM, Python 3.12, PyTorch 2.15.0+cu132 and Transformers 4.48.3. Main training took 3.84 hours in total; logged intervals include validation and earlier checkpoint overhead but exclude final serialization and other preparation. These are cumulative token exposures, not unique observations.
+\section{Output: learning curves and convergence}
+\fig{learning_curves.png}{1}{Recorded training and validation cross-entropy across three 50,000-step runs. Training loss is the mean over each logging interval (except the initial single step).}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Run&Initial train&Final train&Final val&Best val\\\midrule
+Mixed&8.3809&3.6977&3.7786&3.7784\\
+Synthetic only&8.3948&3.1225&4.8268&4.7435\\
+Real only&8.3761&3.7531&3.7792&3.7792\\\bottomrule
+\end{tabular}
+\end{center}
+Mixed and real-only validation losses are nearly identical. Synthetic-only training achieves lower training loss but higher mixed-validation loss, with its best validation at step 30,500. This is consistent with source specialization; it does not establish conventional overfitting because validation is predominantly real-derived. Final checkpoints, rather than best-validation checkpoints, are evaluated. A single seed limits conclusions about reproducibility across initializations.
+
+\subsection{Zero-shot benchmark}
+The custom evaluator uses 316 matched cases, 100 sampled trajectories per case, and empirical quantiles 0.1--0.9. Classical baselines are Seasonal Naive, fixed ARIMA(1,1,1), and additive Holt-Winters ETS; they use up to 1,024 history points and centered IID residual resampling. Histories are forward-filled, dropping leading missing values. All 2,212 forecasts succeed, with 77 statistical baseline warning events and no undefined MASE.
+
+For series $i$, let $x_{i,1:T_i}$ be its history, $y_{i,1:H}$ its held-out observations, $m_i$ its seasonal period, and $\hat y_{i,t}^{(q)}$ the empirical forecast quantile. The mean absolute scaled error is
+\[
+\mathrm{MASE}_i=\frac{H^{-1}\sum_{t=1}^{H}|y_{i,t}-\hat y_{i,t}^{(0.5)}|}{(T_i-m_i)^{-1}\sum_{t=m_i+1}^{T_i}|x_{i,t}-x_{i,t-m_i}|}.
+\]
+Dataset MASE is the arithmetic mean of series-level MASE values. For $Q=\{0.1,\ldots,0.9\}$, weighted quantile loss is
+\[
+\mathrm{WQL}=\frac{2\sum_{q\in Q}\sum_{i,t}\rho_q(y_{i,t}-\hat y_{i,t}^{(q)})}{|Q|\sum_{i,t}|y_{i,t}|},\quad
+\rho_q(u)=u(q-\mathbf{1}_{\{u<0\}}).
+\]
+The central 80\% interval uses quantiles 0.1 and 0.9; coverage is the mean across series of the fraction of targets inside these bounds. Lower MASE and WQL are better. WQL weights absolute target magnitude through its pooled denominator, whereas MASE normalizes each series separately.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\small
+\tabcap{MASE by dataset (matched cases; lowest in bold).}
+\begin{tabular}{lrrrrr}\toprule
+Model&Exchange&Weather&ERCOT&NN5&Tourism\\\midrule
+Seasonal naive&1.7414&1.1947&0.7562&1.0981&1.6793\\
+ARIMA&1.8244&1.0522&10.4563&0.9961&3.5560\\
+ETS&\textbf{1.4530}&1.1288&3.7865&0.9786&\textbf{1.5785}\\
+Public T5-Mini&2.0059&\textbf{1.0072}&\textbf{0.5536}&\textbf{0.9572}&1.9672\\
+Mixed&2.2240&1.0634&0.6263&0.9653&3.4902\\
+Synthetic only&1.6684&1.2862&3.6187&1.0542&3.8858\\
+Real only&2.0770&1.0160&0.5799&0.9649&3.4018\\\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering\small
+\tabcap{WQL by dataset (matched cases; lowest in bold).}
+\begin{tabular}{lrrrrr}\toprule
+Model&Exchange&Weather&ERCOT&NN5&Tourism\\\midrule
+Seasonal naive&0.0101&0.1880&0.0282&0.1031&\textbf{0.1287}\\
+ARIMA&0.0131&0.1581&0.4402&0.0917&0.4486\\
+ETS&0.0109&0.1660&0.1969&0.0910&0.1299\\
+Public T5-Mini&0.0126&0.1545&\textbf{0.0151}&0.0898&0.1490\\
+Mixed&0.0143&0.1594&0.0169&0.0895&0.2997\\
+Synthetic only&\textbf{0.0098}&0.2004&0.1352&0.0999&0.4294\\
+Real only&0.0148&\textbf{0.1531}&0.0161&\textbf{0.0892}&0.2869\\\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+Aggregate relative metrics follow the reference paper's normalization approach \cite{chronos}: divide each dataset score by Seasonal Naive, then take the geometric mean across five datasets, $G_j=\left(\prod_{d=1}^{5}E_{j,d}/E_{\mathrm{naive},d}\right)^{1/5}$. The following scores weight each dataset equally; values below one improve on Seasonal Naive.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\small
+\tabcap{Geometric mean relative errors across the five custom benchmark datasets.}
+\begin{tabular}{lrr}\toprule
+Model & Relative MASE & Relative WQL\\\midrule
+Public T5-Mini&0.9380&0.8870\\
+Seasonal Naive&1.0000&1.0000\\
+Real only&1.0672&1.0551\\
+Mixed&1.1146&1.0778\\
+ETS&1.2702&1.4270\\
+Synthetic only&1.6143&1.7412\\
+ARIMA&1.8961&2.2108\\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+The public model is strongest overall; real-only is best among the three trained models. Classical fixed-order models are not equivalent to the published automatic baselines.
+
+Real-only MASE is within 5\% of public T5-Mini on four datasets; Tourism is the notable exception (+72.9\%). Mixed MASE is worse than real-only on every dataset, by 0.04--8.0\%. Mixed and real-only use the same number of sampled windows, but mixed training replaces some real-derived exposure with synthetic exposure. Thus the contrast measures the effect of substitution at a fixed optimization budget, not the effect of adding synthetic data while holding real-derived exposure fixed. Synthetic-only wins WQL on Exchange Rate across all seven methods. These observations do not establish that synthetic augmentation is generally ineffective: generator fidelity, mixture proportion, architecture, token budget and seed differ from the published study. No full published-score equivalence is claimed.
+
+\subsection{Forecast examples and official evaluation}
+\fig{forecast_examples.png}{1}{Recorded forecasts with central 80\% intervals. Left: real-only ERCOT case 0:target (MASE 0.249; coverage 100\%). Right: mixed Tourism case 231:target (MASE 11.944; coverage 4.2\%). The latter misses growth and seasonal peaks, with intervals too narrow for the observed trajectory.}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Model&Exchange&Weather&ERCOT&NN5&Tourism\\\midrule
+Public T5-Mini&71.7\%&46.5\%&67.7\%&61.5\%&45.1\%\\
+Mixed&75.4\%&56.0\%&66.7\%&65.4\%&35.8\%\\
+Synthetic only&82.1\%&73.8\%&50.0\%&72.8\%&33.0\%\\
+Real only&61.7\%&55.4\%&73.4\%&65.2\%&31.8\%\\\bottomrule
+\end{tabular}
+\end{center}
+Mixed coverage is closer to 80\% than real-only on four datasets, but all trained models substantially undercover Tourism. Coverage alone does not establish improved uncertainty quality; interval widths and proper scores should also be examined.
+
+\textbf{Official full-dataset evaluation.} Chronos v1.5.3 \cite{code} evaluated four foundation models on all 3,503 series each (14,012 forecasts; 100 samples, batch 2, BF16, seed 42), in approximately 35 minutes. All 20 combinations were recovered after an SSH disconnection. Entries below are MASE/WQL; these scores are distinct from the custom subset metrics.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\scriptsize
+\begin{tabular}{lccccc}\toprule
+Model&Exchange&Weather&ERCOT&NN5&Tourism\\\midrule
+Mixed&2.260/0.0144&0.903/0.1500&0.640/0.0180&0.940/0.0875&3.303/0.1872\\
+Synthetic&1.775/0.0107&1.106/0.1905&3.605/0.1343&1.039/0.0975&3.575/0.2391\\
+Real only&2.159/0.0158&0.861/0.1445&0.612/0.0161&0.946/0.0873&3.285/0.1966\\
+Public Mini&1.940/0.0121&0.843/0.1465&0.572/0.0154&0.933/0.0875&1.935/0.1047\\\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+Real-only beats mixed MASE on four datasets; mixed wins NN5 narrowly and improves WQL on Exchange and Tourism. Synthetic-only beats public Mini on Exchange in both metrics. Real-only WQL is slightly better than public Mini on Weather and NN5; Tourism remains the largest gap. These results reinforce dataset-dependent benefits, not universal synthetic superiority.
+\section{Proposed improvements}
+Use a more faithful KernelSynth generator with broader seasonal and nonstationary patterns, vary synthetic mixing proportions, match supervised/nonmasked budgets, and repeat across seeds. Add source-specific validation and investigate interval width and calibration, especially for tourism. Increase corpus diversity and context where useful, audit benchmark overlap, and compare tuned AutoARIMA/AutoETS. These are hypotheses and future work, not measured gains.
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\bibitem{chronos} Ansari et al. (2024). \emph{Chronos: Learning the Language of Time Series.} TMLR. \url{https://arxiv.org/abs/2403.07815}.
+\bibitem{code} Amazon Science. Chronos v1.5.3, commit \texttt{fcd09fe8b6bf57643bde7847bf42a6719b7ee205}. \url{https://github.com/amazon-science/chronos-forecasting}.
+\bibitem{data} AutoGluon Chronos datasets. \url{https://huggingface.co/datasets/autogluon/chronos_datasets}.
+\end{thebibliography}
+\endgroup
+\end{document}

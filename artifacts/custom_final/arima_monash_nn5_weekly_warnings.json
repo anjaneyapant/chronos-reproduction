@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "10:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "38:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "49:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "56:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "58:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "82:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "88:target",
+    "category": "UserWarning",
+    "message": "Non-stationary starting autoregressive parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "88:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "89:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "90:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "92:target",
+    "category": "UserWarning",
+    "message": "Non-stationary starting autoregressive parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "92:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "93:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "99:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "107:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  }
+]

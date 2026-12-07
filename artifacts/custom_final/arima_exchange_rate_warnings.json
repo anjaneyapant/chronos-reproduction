@@ -1,0 +1,22 @@
+[
+  {
+    "id": "3:target",
+    "category": "ConvergenceWarning",
+    "message": "Maximum Likelihood optimization failed to converge. Check mle_retvals"
+  },
+  {
+    "id": "5:target",
+    "category": "UserWarning",
+    "message": "Non-stationary starting autoregressive parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "5:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  },
+  {
+    "id": "5:target",
+    "category": "ConvergenceWarning",
+    "message": "Maximum Likelihood optimization failed to converge. Check mle_retvals"
+  }
+]

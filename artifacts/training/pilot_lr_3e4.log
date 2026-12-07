@@ -1,0 +1,12 @@
+`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+{'step': 1, 'train_loss': 8.380904197692871, 'val_loss': 8.388598628059528, 'tokens': 13657, 'supervised_tokens': 2071, 'token_positions': 18464, 'seconds': 1.4775886289999107, 'lr': 2.9999999999999997e-05}
+{'step': 50, 'train_loss': 6.404988999269446, 'val_loss': 5.643988705545573, 'tokens': 659864, 'supervised_tokens': 103548, 'token_positions': 923200, 'seconds': 6.808928846000072, 'lr': 0.00027551020408163264}
+{'step': 100, 'train_loss': 5.423961296081543, 'val_loss': 5.292019255886298, 'tokens': 1324133, 'supervised_tokens': 207116, 'token_positions': 1846400, 'seconds': 12.311453944999812, 'lr': 0.00024489795918367346}
+{'step': 150, 'train_loss': 5.161197834014892, 'val_loss': 5.03716873199835, 'tokens': 1992493, 'supervised_tokens': 310629, 'token_positions': 2769600, 'seconds': 17.853241747000084, 'lr': 0.00021428571428571427}
+{'step': 200, 'train_loss': 4.942934007644653, 'val_loss': 4.885235279400607, 'tokens': 2653631, 'supervised_tokens': 414168, 'token_positions': 3692800, 'seconds': 23.402139169999828, 'lr': 0.0001836734693877551}
+{'step': 250, 'train_loss': 4.809576091766357, 'val_loss': 4.817013767292259, 'tokens': 3313057, 'supervised_tokens': 517857, 'token_positions': 4616000, 'seconds': 28.935570380999707, 'lr': 0.0001530612244897959}
+{'step': 300, 'train_loss': 4.831815462112427, 'val_loss': 4.762226002092343, 'tokens': 3978073, 'supervised_tokens': 621491, 'token_positions': 5539200, 'seconds': 34.4760876119999, 'lr': 0.00012244897959183673}
+{'step': 350, 'train_loss': 4.693210859298706, 'val_loss': 4.724985306387196, 'tokens': 4639786, 'supervised_tokens': 725122, 'token_positions': 6462400, 'seconds': 40.055715426999996, 'lr': 9.183673469387755e-05}
+{'step': 400, 'train_loss': 4.7326147174835205, 'val_loss': 4.6967274034983415, 'tokens': 5285865, 'supervised_tokens': 828601, 'token_positions': 7385600, 'seconds': 45.61478175399998, 'lr': 6.122448979591836e-05}
+{'step': 450, 'train_loss': 4.689371347427368, 'val_loss': 4.673934331691575, 'tokens': 5946003, 'supervised_tokens': 932058, 'token_positions': 8308800, 'seconds': 51.22244836899972, 'lr': 3.061224489795918e-05}
+{'step': 500, 'train_loss': 4.581236968040466, 'val_loss': 4.665732324269902, 'tokens': 6607272, 'supervised_tokens': 1035681, 'token_positions': 9232000, 'seconds': 56.81910556499997, 'lr': 0.0}

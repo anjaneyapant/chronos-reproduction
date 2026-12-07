@@ -1,0 +1,157 @@
+[
+  {
+    "id": "14:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "19:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "21:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "23:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "25:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "27:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "34:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "36:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "44:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "49:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "50:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "51:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "52:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "67:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "106:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "109:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "143:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "149:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "155:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "160:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "191:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "207:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "216:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "240:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "292:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "296:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "350:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "354:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "358:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "359:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  },
+  {
+    "id": "360:target",
+    "category": "ConvergenceWarning",
+    "message": "Optimization failed to converge. Check mle_retvals."
+  }
+]

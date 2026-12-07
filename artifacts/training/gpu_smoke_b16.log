@@ -1,0 +1,7 @@
+`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+{'step': 1, 'train_loss': 8.385982513427734, 'val_loss': 8.393972396850586, 'tokens': 4580, 'supervised_tokens': 1040, 'token_positions': 9232, 'seconds': 0.7503480999998828, 'lr': 0.001}
+{'step': 10, 'train_loss': 7.304691526624891, 'val_loss': 6.48833703994751, 'tokens': 62232, 'supervised_tokens': 10334, 'token_positions': 92320, 'seconds': 1.4806234259999655, 'lr': 0.0008163265306122449}
+{'step': 20, 'train_loss': 6.117036914825439, 'val_loss': 6.344052314758301, 'tokens': 125648, 'supervised_tokens': 20669, 'token_positions': 184640, 'seconds': 2.3720518509999238, 'lr': 0.0006122448979591838}
+{'step': 30, 'train_loss': 5.935091352462768, 'val_loss': 6.279088258743286, 'tokens': 190684, 'supervised_tokens': 30977, 'token_positions': 276960, 'seconds': 3.205974116999869, 'lr': 0.00040816326530612246}
+{'step': 40, 'train_loss': 5.695093250274658, 'val_loss': 6.273700714111328, 'tokens': 250307, 'supervised_tokens': 41272, 'token_positions': 369280, 'seconds': 4.159921543999872, 'lr': 0.00020408163265306123}
+{'step': 50, 'train_loss': 5.820879316329956, 'val_loss': 6.259378671646118, 'tokens': 310622, 'supervised_tokens': 51654, 'token_positions': 461600, 'seconds': 5.098150254999837, 'lr': 0.0}

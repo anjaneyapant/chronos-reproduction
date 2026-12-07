@@ -1,0 +1,5 @@
+- {name: exchange_rate, hf_repo: autogluon/chronos_datasets, offset: -30, prediction_length: 30, num_rolls: 1}
+- {name: monash_weather, hf_repo: autogluon/chronos_datasets, offset: -30, prediction_length: 30, num_rolls: 1}
+- {name: ercot, hf_repo: autogluon/chronos_datasets, offset: -24, prediction_length: 24, num_rolls: 1}
+- {name: monash_nn5_weekly, hf_repo: autogluon/chronos_datasets, offset: -8, prediction_length: 8, num_rolls: 1}
+- {name: monash_tourism_monthly, hf_repo: autogluon/chronos_datasets, offset: -24, prediction_length: 24, num_rolls: 1}

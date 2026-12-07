@@ -1,0 +1,6 @@
+dataset,model,MASE,WQL
+ercot,amazon/chronos-t5-mini,0.5724405285237825,0.015428600732893134
+exchange_rate,amazon/chronos-t5-mini,1.9395676852820132,0.01210144685411807
+monash_nn5_weekly,amazon/chronos-t5-mini,0.9334480580709252,0.08746371284641218
+monash_tourism_monthly,amazon/chronos-t5-mini,1.9353692383637133,0.10469021632577742
+monash_weather,amazon/chronos-t5-mini,0.8429401056330812,0.14647787089925135

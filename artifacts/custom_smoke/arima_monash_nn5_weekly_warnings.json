@@ -1,0 +1,7 @@
+[
+  {
+    "id": "1:target",
+    "category": "UserWarning",
+    "message": "Non-invertible starting MA parameters found. Using zeros as starting parameters."
+  }
+]

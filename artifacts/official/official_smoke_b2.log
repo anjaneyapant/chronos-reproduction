@@ -1,0 +1,15 @@
+/home/student01/anjaneya-chronos/.venv/lib/python3.12/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+2026-12-07 05:21:43,609 - Chronos Evaluation - INFO - Loading exchange_rate
+/home/student01/anjaneya-chronos/official_chronos/scripts/evaluation/evaluate.py:38: FutureWarning: PeriodDtype[B] is deprecated and will be removed in a future version. Use a DatetimeIndex with freq='B' instead
+  dataset_freq = pd.DatetimeIndex(hf_dataset[0]["timestamp"]).to_period()[0].freqstr
+/home/student01/anjaneya-chronos/official_chronos/scripts/evaluation/evaluate.py:45: FutureWarning: Period with BDay freq is deprecated and will be removed in a future version. Use a DatetimeIndex with BDay freq instead.
+  "start": pd.Period(
+2026-12-07 05:21:44,483 - Chronos Evaluation - INFO - Generating forecasts for exchange_rate (8 time series)
+0it [00:00, ?it/s]/home/student01/anjaneya-chronos/.venv/lib/python3.12/site-packages/gluonts/dataset/split.py:181: FutureWarning: Period with BDay freq is deprecated and will be removed in a future version. Use a DatetimeIndex with BDay freq instead.
+  sliced_entry[FieldName.START] += offset
+1it [00:01,  1.05s/it]2it [00:01,  1.61it/s]3it [00:01,  2.07it/s]4it [00:02,  2.39it/s]4it [00:02,  1.99it/s]
+/home/student01/anjaneya-chronos/official_chronos/scripts/evaluation/evaluate.py:105: FutureWarning: Period with BDay freq is deprecated and will be removed in a future version. Use a DatetimeIndex with BDay freq instead.
+  forecast_start_date = ts["start"] + len(ts["target"])
+2026-12-07 05:21:46,495 - Chronos Evaluation - INFO - Evaluating forecasts for exchange_rate
+0it [00:00, ?it/s]8it [00:00, 353.99it/s]
