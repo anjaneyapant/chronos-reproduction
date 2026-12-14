@@ -1,5 +1,5 @@
 # Chronos-style zero-shot forecasting: course-scale reproduction
-Anjaneya Pant · Advanced Simulations · Project 3
+Anjaneya Pant · Advanced Simulations · Final Project
 
 ## Scope and current status
 This project reproduces the scaling/tokenization and probabilistic autoregressive forecasting approach of [Ansari et al. (2024)](https://arxiv.org/abs/2403.07815), using a compact GPT-2-style model trained from scratch. It is not a replication of the full published architecture, training corpus, or 42-dataset protocol. The three 50,000-step models, matched custom benchmark (2,212 forecasts), and official full-dataset benchmark (14,012 forecasts, four foundation models) completed. All 20 official model-dataset results were recovered after SSH disconnected. Model weights were transferred to the author’s laptop and checksum-verified; they are not included in this ZIP. Raw data and optimizer checkpoints are also excluded.
