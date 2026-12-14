@@ -1,4 +1,4 @@
-# Chronos-style zero-shot forecasting: course-scale reproduction
+# Chronos style zero shot forecasting: course scale reproduction
 Anjaneya Pant · Advanced Simulations · Final Project
 
 ## Scope and current status
